@@ -1,291 +1,215 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ExamRocket</title>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<style>
-body{font-family:Arial;background:#f2f5fa;margin:0;padding:15px}
-main{max-width:850px;margin:auto}
-.card{background:white;padding:18px;margin:12px 0;border-radius:10px}
-input,select,button{padding:11px;margin:5px 0;width:100%;box-sizing:border-box}
-button{background:#1455bd;color:white;border:0;border-radius:6px;cursor:pointer}
-.danger{background:#b3261e}
-.hidden{display:none}
-h2{color:#1455bd}
-.item{border:1px solid #ddd;padding:10px;margin:8px 0;border-radius:6px}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>examroket.online - Online Exam Portal</title>
+    <style>
+        :root { --primary: #2563eb; --dark: #1e293b; --light: #f8fafc; --success: #16a34a; --danger: #dc2626; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; background: var(--light); color: var(--dark); }
+        header { background: var(--primary); color: white; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; }
+        header h1 { margin: 0; font-size: 1.5rem; }
+        nav button { background: white; color: var(--primary); border: none; padding: 8px 15px; border-radius: 5px; font-weight: bold; cursor: pointer; margin-left: 10px; }
+        .container { max-width: 900px; margin: 20px auto; padding: 20px; background: white; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .hidden { display: none; }
+        input, select, textarea { width: 100%; padding: 10px; margin: 8px 0 15px; border: 1px solid #cbd5e1; border-radius: 5px; box-sizing: border-box; }
+        button.btn { background: var(--primary); color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; font-size: 1rem; }
+        button.btn-success { background: var(--success); }
+        button.btn-danger { background: var(--danger); }
+        .card { border: 1px solid #e2e8f0; padding: 15px; border-radius: 8px; margin-bottom: 15px; background: #fff; }
+        .badge { padding: 4px 8px; border-radius: 4px; font-size: 0.8rem; color: white; font-weight: bold; }
+        .badge-free { background: var(--success); }
+        .badge-paid { background: #d97706; }
+        .pay-box { background: #fef3c7; border: 1px solid #f59e0b; padding: 15px; border-radius: 8px; margin: 15px 0; }
+        .option-label { display: block; padding: 8px; border: 1px solid #e2e8f0; margin: 5px 0; border-radius: 5px; cursor: pointer; }
+        .option-label:hover { background: #f1f5f9; }
+    </style>
 </head>
 <body>
-<main>
-<h1>ExamRocket</h1>
-<div id="auth" class="card">
-<h2>Login / Student Registration</h2>
-<input id="email" type="email" placeholder="Email">
-<input id="password" type="password" placeholder="Password">
-<button onclick="login()">Login</button>
-<button onclick="register()">Student Registration Request</button>
-<p id="msg"></p>
+
+<header>
+    <h1>🚀 examroket.online</h1>
+    <nav>
+        <button onclick="showSection('student-section')">Student Portal</button>
+        <button onclick="showAdminLogin()">Admin Panel</button>
+    </nav>
+</header>
+
+<div class="container">
+
+    <!-- ================= STUDENT PORTAL ================= -->
+    <div id="student-section">
+        <h2>Student Exam Portal</h2>
+        <div class="card">
+            <label>Apna Naam aur Mobile/Email darj karein (Access check karne ke liye):</label>
+            <input type="text" id="stu-name" placeholder="Apna Poora Naam">
+            <input type="text" id="stu-id" placeholder="Mobile Number ya Email">
+            <button class="btn" onclick="loadExamsForStudent()">Exams Dekhein</button>
+        </div>
+
+        <div id="exam-list-area"></div>
+
+        <!-- Payment & Request Modal Area -->
+        <div id="request-box" class="card hidden">
+            <h3 id="req-exam-title">Exam Request</h3>
+            <div id="paid-instructions" class="pay-box hidden">
+                <strong>💰 Paid Exam Fee: ₹<span id="req-exam-fee">0</span></strong><br>
+                Kripya niche diye gaye Google Pay number par fee jama karein aur Transaction ID (UTR) darj karein:<br>
+                <h2 style="color:#b45309; margin:10px 0;">Google Pay: 9341905013</h2>
+                <input type="text" id="utr-number" placeholder="12-digit UPI / Google Pay Transaction ID darj karein">
+            </div>
+            <button class="btn btn-success" onclick="submitExamRequest()">Request Bhejein (Submit)</button>
+            <button class="btn btn-danger" onclick="document.getElementById('request-box').classList.add('hidden')">Cancel</button>
+        </div>
+
+        <!-- Live Exam Area -->
+        <div id="live-exam-area" class="card hidden">
+            <h2 id="active-exam-title"></h2>
+            <div id="questions-container"></div>
+            <button class="btn btn-success" onclick="submitExamAnswers()">Exam Submit Karein</button>
+        </div>
+
+        <!-- Result Area -->
+        <div id="result-area" class="card hidden"></div>
+    </div>
+
+    <!-- ================= ADMIN LOGIN ================= -->
+    <div id="admin-login-section" class="hidden">
+        <h2>Admin Login - examroket.online</h2>
+        <input type="password" id="admin-pass" placeholder="Admin Password darj karein (Default: admin123)">
+        <button class="btn" onclick="verifyAdmin()">Login Karein</button>
+    </div>
+
+    <!-- ================= ADMIN DASHBOARD ================= -->
+    <div id="admin-section" class="hidden">
+        <h2>Admin Dashboard - examroket.online</h2>
+        
+        <!-- Step 1: Create Exam -->
+        <div class="card">
+            <h3>1. Naya Exam Banayein (Free ya Paid)</h3>
+            <input type="text" id="exam-title" placeholder="Exam ka Naam (Jaise: Bihar GK Mock Test 1)">
+            <select id="exam-type" onchange="toggleFeeInput()">
+                <option value="free">Free Exam (Sabhi ke liye muft)</option>
+                <option value="paid">Paid Exam (Fee ke baad access)</option>
+            </select>
+            <input type="number" id="exam-fee" class="hidden" placeholder="Fee Amount (₹ mein, jaise: 49)">
+            <button class="btn" onclick="createExam()">Exam Create Karein</button>
+        </div>
+
+        <!-- Step 2: Add Questions -->
+        <div class="card">
+            <h3>2. Exam mein Question aur Answer Jodein</h3>
+            <select id="select-exam-for-q"></select>
+            <textarea id="q-text" placeholder="Question likhein..."></textarea>
+            <input type="text" id="opt-a" placeholder="Option A">
+            <input type="text" id="opt-b" placeholder="Option B">
+            <input type="text" id="opt-c" placeholder="Option C">
+            <input type="text" id="opt-d" placeholder="Option D">
+            <select id="correct-opt">
+                <option value="">Sahi Answer (Correct Option) chunein</option>
+                <option value="A">Option A</option>
+                <option value="B">Option B</option>
+                <option value="C">Option C</option>
+                <option value="D">Option D</option>
+            </select>
+            <button class="btn btn-success" onclick="addQuestion()">Question Save Karein</button>
+        </div>
+
+        <!-- Step 3: Student Requests Approval -->
+        <div class="card">
+            <h3>3. Student Requests Accept Karein (GPay: 9341905013)</h3>
+            <button class="btn" onclick="loadAdminRequests()">Requests Refresh Karein</button>
+            <div id="admin-requests-list" style="margin-top:15px;"></div>
+        </div>
+    </div>
+
 </div>
 
-<div id="dashboard" class="hidden">
-<div class="card">
-<h2 id="welcome"></h2>
-<button onclick="logout()">Logout</button>
-</div>
-
-<div id="admin" class="hidden">
-<div class="card">
-<h2>Student Requests</h2>
-<div id="students"></div>
-</div>
-
-<div class="card">
-<h2>Create Test & Set Fee</h2>
-<input id="testName" placeholder="Test name">
-<select id="className">
-<option value="">Select Class</option>
-</select>
-<input id="subject" placeholder="Subject">
-<input id="fee" type="number" min="0" placeholder="Test fee in ₹">
-<button onclick="createTest()">Create Test</button>
-<div id="tests"></div>
-</div>
-
-<div class="card">
-<h2>Add Questions</h2>
-<select id="testSelect"></select>
-<input id="question" placeholder="Question">
-<input id="op1" placeholder="Option A">
-<input id="op2" placeholder="Option B">
-<input id="op3" placeholder="Option C">
-<input id="op4" placeholder="Option D">
-<select id="correct">
-<option value="0">Correct Answer A</option>
-<option value="1">Correct Answer B</option>
-<option value="2">Correct Answer C</option>
-<option value="3">Correct Answer D</option>
-</select>
-<button onclick="addQuestion()">Add Question</button>
-<div id="questionList"></div>
-</div>
-</div>
-
-<div id="student" class="hidden">
-<div class="card">
-<h2>My Test Requests</h2>
-<p>Aapka account Admin approval ke baad active hoga.</p>
-<p id="studentStatus"></p>
-</div>
-</div>
-</div>
-</main>
+<!-- Firebase SDKs -->
+<script src="https://gstatic.com"></script>
+<script src="https://gstatic.com"></script>
 
 <script>
-const firebaseConfig = {
-apiKey: "AIzaSyC2I5Qb8Mr3FHVD_yZ-ztPEHJuoaDQWcMQ",
-authDomain: "examrocket-88376.firebaseapp.com",
-projectId: "examrocket-88376",
-storageBucket: "examrocket-88376.firebasestorage.app",
-messagingSenderId: "798285215184",
-appId: "1:798285215184:web:11be1ff331b97c9d2c35d5",
-measurementId: "G-YFF56HW6YM"
-};
+    // =================================================================
+    // APNA FIREBASE CONFIG NICHE BLANK JAGAH PAR PASTE KAREIN
+    // =================================================================
+    const firebaseConfig = {
+        apiKey: "",
+        authDomain: "",
+        projectId: "",
+        storageBucket: "",
+        messagingSenderId: "",
+        appId: ""
+    };
 
-firebase.initializeApp(firebaseConfig);
-const auth = firebase.auth();
-const db = firebase.firestore();
+    // Initialize Firebase
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.firestore();
 
-for(let i=1;i<=12;i++){
- document.getElementById("className").innerHTML +=
- `<option value="${i}">Class ${i}</option>`;
-}
+    let selectedExamForRequest = null;
+    let currentExamQuestions = [];
 
-let currentUser=null;
+    // Navigation Functions
+    function showSection(id) {
+        document.getElementById('student-section').classList.add('hidden');
+        document.getElementById('admin-login-section').classList.add('hidden');
+        document.getElementById('admin-section').classList.add('hidden');
+        document.getElementById(id).classList.remove('hidden');
+    }
 
-async function register(){
- const email=document.getElementById("email").value.trim();
- const password=document.getElementById("password").value;
- try{
-  const cred=await auth.createUserWithEmailAndPassword(email,password);
-  await db.collection("users").doc(cred.user.uid).set({
-   email:email,role:"student",status:"pending",freeAccess:false,
-   createdAt:firebase.firestore.FieldValue.serverTimestamp()
-  });
-  document.getElementById("msg").innerText=
-   "Registration request bhej di gayi hai. Admin approval ka intezar karein.";
-  await auth.signOut();
- }catch(e){showError(e);}
-}
+    function showAdminLogin() {
+        showSection('admin-login-section');
+    }
 
-async function login(){
- const email=document.getElementById("email").value.trim();
- const password=document.getElementById("password").value;
- try{
-  await auth.signInWithEmailAndPassword(email,password);
- }catch(e){showError(e);}
-}
+    function verifyAdmin() {
+        const pass = document.getElementById('admin-pass').value;
+        // Suraksha ke liye baad mein is password ko badal lein
+        if (pass === "admin123") {
+            showSection('admin-section');
+            loadExamsDropdown();
+            loadAdminRequests();
+        } else {
+            alert("Galat Password!");
+        }
+    }
 
-function showError(e){
- document.getElementById("msg").innerText=e.message;
-}
+    function toggleFeeInput() {
+        const type = document.getElementById('exam-type').value;
+        const feeInput = document.getElementById('exam-fee');
+        if (type === 'paid') feeInput.classList.remove('hidden');
+        else feeInput.classList.add('hidden');
+    }
 
-auth.onAuthStateChanged(async user=>{
- if(!user)return;
- try{
-  const snap=await db.collection("users").doc(user.uid).get();
-  if(!snap.exists){
-   alert("Account profile nahi mila. Admin se sampark karein.");
-   await auth.signOut();return;
-  }
-  const data=snap.data();
-  currentUser=user;
-  document.getElementById("auth").classList.add("hidden");
-  document.getElementById("dashboard").classList.remove("hidden");
-  document.getElementById("welcome").innerText="Welcome "+data.email;
+    // ================= ADMIN FUNCTIONS =================
+    async function createExam() {
+        const title = document.getElementById('exam-title').value.trim();
+        const type = document.getElementById('exam-type').value;
+        const fee = type === 'paid' ? document.getElementById('exam-fee').value : 0;
 
-  if(data.role==="admin"){
-   document.getElementById("admin").classList.remove("hidden");
-   loadStudents();loadTests();
-  }else if(data.role==="student"){
-   document.getElementById("student").classList.remove("hidden");
-   document.getElementById("studentStatus").innerText=
-    data.status==="approved"?"Account approved.":"Account pending Admin approval.";
-  }else{
-   await auth.signOut();
-  }
- }catch(e){alert(e.message);}
-});
+        if (!title) return alert("Exam ka naam likhein!");
 
-async function logout(){await auth.signOut();location.reload();}
+        await db.collection("exams").add({
+            title: title,
+            type: type,
+            fee: Number(fee),
+            createdAt: firebase.firestore.FieldValue.serverTimestamp()
+        });
 
-async function loadStudents(){
- const box=document.getElementById("students");
- box.innerHTML="";
- const snap=await db.collection("users").where("role","==","student").get();
- snap.forEach(doc=>{
-  const s=doc.data();
-  box.innerHTML+=`<div class="item">
-   <b>${s.email}</b><br>Status: ${s.status}<br>
-   Free access: ${s.freeAccess?"Yes":"No"}<br>
-   <button onclick="approveStudent('${doc.id}')">Approve Student</button>
-   <button onclick="rejectStudent('${doc.id}')" class="danger">Reject Student</button>
-   <button onclick="toggleFree('${doc.id}',${!s.freeAccess})">
-   ${s.freeAccess?"Remove Free Access":"Give Free Access"}</button>
-  </div>`;
- });
-}
+        alert("Exam safaltapoorvak ban gaya!");
+        document.getElementById('exam-title').value = "";
+        loadExamsDropdown();
+    }
 
-async function approveStudent(id){
- await db.collection("users").doc(id).update({status:"approved"});
- loadStudents();
-}
-async function rejectStudent(id){
- await db.collection("users").doc(id).update({status:"rejected"});
- loadStudents();
-}
-async function toggleFree(id,value){
- await db.collection("users").doc(id).update({freeAccess:value});
- loadStudents();
-}
+    async function loadExamsDropdown() {
+        const select = document.getElementById('select-exam-for-q');
+        select.innerHTML = '<option value="">-- Exam Chunein --</option>';
+        const snapshot = await db.collection("exams").get();
+        snapshot.forEach(doc => {
+            const data = doc.data();
+            select.innerHTML += `<option value="${doc.id}">${data.title} (${data.type.toUpperCase()})</option>`;
+        });
+    }
 
-async function createTest(){
- const name=document.getElementById("testName").value.trim();
- const cls=document.getElementById("className").value;
- const subject=document.getElementById("subject").value.trim();
- const fee=Number(document.getElementById("fee").value);
- if(!name||!cls||!subject||fee<0||!Number.isFinite(fee)){
-  alert("Sabhi details sahi bharein.");return;
- }
- await db.collection("tests").add({
-  name:name,className:cls,subject:subject,fee:fee,
-  published:false,createdAt:firebase.firestore.FieldValue.serverTimestamp()
- });
- alert("Test create ho gaya.");
- loadTests();
-}
-
-async function loadTests(){
- const box=document.getElementById("tests");
- const sel=document.getElementById("testSelect");
- box.innerHTML="";sel.innerHTML="";
- const snap=await db.collection("tests").get();
- snap.forEach(doc=>{
-  const t=doc.data();
-  sel.innerHTML+=`<option value="${doc.id}">${t.name} - Class ${t.className} - ${t.subject}</option>`;
-  box.innerHTML+=`<div class="item">
-   <b>${t.name}</b><br>Class ${t.className} | ${t.subject}<br>
-   Fee: ₹${t.fee}<br>
-   Published: ${t.published?"Yes":"No"}<br>
-   <button onclick="togglePublish('${doc.id}',${!t.published})">
-   ${t.published?"Unpublish":"Publish"}</button>
-   <button class="danger" onclick="deleteTest('${doc.id}')">Delete Test</button>
-  </div>`;
- });
- loadQuestions();
-}
-
-async function togglePublish(id,value){
- await db.collection("tests").doc(id).update({published:value});
- loadTests();
-}
-async function deleteTest(id){
- if(!confirm("Test delete karna hai?"))return;
- const qs=await db.collection("tests").doc(id).collection("questions").get();
- const batch=db.batch();
- qs.forEach(q=>batch.delete(q.ref));
- batch.delete(db.collection("tests").doc(id));
- await batch.commit();
- loadTests();
-}
-
-async function addQuestion(){
- const id=document.getElementById("testSelect").value;
- const q=document.getElementById("question").value.trim();
- const options=[
-  document.getElementById("op1").value.trim(),
-  document.getElementById("op2").value.trim(),
-  document.getElementById("op3").value.trim(),
-  document.getElementById("op4").value.trim()
- ];
- const correct=Number(document.getElementById("correct").value);
- if(!id||!q||options.some(x=>!x)){
-  alert("Question aur chaaron options bharein.");return;
- }
- const ref=db.collection("tests").doc(id).collection("questions");
- const count=await ref.get();
- if(count.size>=50){alert("Ek test mein adhiktam 50 questions.");return;}
- await ref.add({question:q,options:options,correctIndex:correct});
- alert("Question add ho gaya.");
- document.getElementById("question").value="";
- ["op1","op2","op3","op4"].forEach(x=>document.getElementById(x).value="");
- loadQuestions();
-}
-
-async function loadQuestions(){
- const id=document.getElementById("testSelect").value;
- const box=document.getElementById("questionList");
- if(!id){box.innerHTML="";return;}
- box.innerHTML="";
- const snap=await db.collection("tests").doc(id).collection("questions").get();
- snap.forEach(doc=>{
-  const q=doc.data();
-  box.innerHTML+=`<div class="item">
-   ${q.question}<br>
-   <button class="danger" onclick="deleteQuestion('${id}','${doc.id}')">Delete Question</button>
-  </div>`;
- });
-}
-async function deleteQuestion(testId,qid){
- if(!confirm("Question delete karna hai?"))return;
- await db.collection("tests").doc(testId).collection("questions").doc(qid).delete();
- loadQuestions();
-}
-document.getElementById("testSelect").addEventListener("change",loadQuestions);
-</script>
-</body>
-</html>
+    async function addQuestion() {
+        const examId = document.getElementById('select-exam-for-q').value;
+        const qText = document.getElementById('q-text').value.trim();
