@@ -94,10 +94,16 @@ footer a{color:white}
 
 <section id="studentDashboard" class="hidden">
  <div class="card">
-  <h2>🎓 Student Dashboard</h2><p id="studentWelcome"></p>
-  <h3>Available Tests</h3><div id="availableTests">Loading tests...</div>
+  <h2>🎓 Student Dashboard</h2>
+  <p id="studentWelcome"></p>
+  <h3>Available Tests</h3>
+  <div id="availableTests">Loading tests...</div>
  </div>
- <div class="card"><h3>My Results</h3><div id="myResults"></div></div>
+ <div class="card">
+  <h3>My Results</h3>
+  <div id="myResults"></div>
+  <div id="resultReview"></div>
+ </div>
 </section>
 
 <section id="testArea" class="hidden">
@@ -111,22 +117,39 @@ footer a{color:white}
 
 <section id="teacherDashboard" class="hidden">
  <div class="card">
-  <h2>👨‍🏫 Teacher Dashboard</h2><p id="teacherWelcome"></p>
+  <h2>👨‍🏫 Teacher Dashboard</h2>
+  <p id="teacherWelcome"></p>
   <h3>Create New Test</h3>
-  <label>Test Name</label><input id="testName" placeholder="Example: Mathematics Test">
+
+  <label>Test Name</label>
+  <input id="testName" placeholder="Example: Mathematics Test">
+
   <label>Class</label>
   <select id="testClass">
    <option value="">Select Class</option>
-   <option value="1">Class 1</option><option value="2">Class 2</option>
-   <option value="3">Class 3</option><option value="4">Class 4</option>
-   <option value="5">Class 5</option><option value="6">Class 6</option>
-   <option value="7">Class 7</option><option value="8">Class 8</option>
-   <option value="9">Class 9</option><option value="10">Class 10</option>
-   <option value="11">Class 11</option><option value="12">Class 12</option>
+   <option value="1">Class 1</option>
+   <option value="2">Class 2</option>
+   <option value="3">Class 3</option>
+   <option value="4">Class 4</option>
+   <option value="5">Class 5</option>
+   <option value="6">Class 6</option>
+   <option value="7">Class 7</option>
+   <option value="8">Class 8</option>
+   <option value="9">Class 9</option>
+   <option value="10">Class 10</option>
+   <option value="11">Class 11</option>
+   <option value="12">Class 12</option>
   </select>
-  <label>Subject</label><input id="testSubject" placeholder="Hindi / English / Mathematics / Science etc.">
-  <label>Time Limit (minutes)</label><input id="testTime" type="number" min="1" value="30">
-  <hr><h3>Add Questions (Maximum 50)</h3>
+
+  <label>Subject</label>
+  <input id="testSubject" placeholder="Hindi / English / Mathematics / Science etc.">
+
+  <label>Time Limit (minutes)</label>
+  <input id="testTime" type="number" min="1" value="30">
+
+  <hr>
+  <h3>Add Questions (Maximum 50)</h3>
+
   <label>Question Type</label>
   <select id="questionType" onchange="updateQuestionHelp()">
    <option value="mcq">MCQ - One Correct Answer</option>
@@ -134,20 +157,37 @@ footer a{color:white}
    <option value="blank">Fill in the Blank</option>
    <option value="matching">Matching</option>
   </select>
-  <label>Question</label><textarea id="questionText" placeholder="Write your question here"></textarea>
-  <label>Options / Matching Pairs</label><textarea id="questionOptions" placeholder="One option per line. Matching: Left = Right on each line."></textarea>
-  <label>Correct Answer</label><textarea id="questionAnswer" placeholder="MCQ: exact option text&#10;Multiple: one correct option per line&#10;Blank: correct answer"></textarea>
+
+  <label>Question</label>
+  <textarea id="questionText" placeholder="Write your question here"></textarea>
+
+  <label>Options / Matching Pairs</label>
+  <textarea id="questionOptions" placeholder="One option per line. Matching: Left = Right on each line."></textarea>
+
+  <label>Correct Answer</label>
+  <textarea id="questionAnswer" placeholder="MCQ: exact option text
+Multiple: one correct option per line
+Blank: correct answer"></textarea>
+
   <p class="small" id="questionHelp">MCQ: options on separate lines. Correct answer must exactly match one option.</p>
+
   <button onclick="addQuestion()">+ Add Question</button>
-  <p id="questionCount">Questions added: 0 / 50</p><div id="questionPreview"></div>
+
+  <p id="questionCount">Questions added: 0 / 50</p>
+  <div id="questionPreview"></div>
+
   <button onclick="publishTest()">Publish Test</button>
-  <h3>My Published Tests</h3><div id="teacherTests"></div>
+
+  <h3>My Published Tests</h3>
+  <div id="teacherTests"></div>
  </div>
 </section>
 
 <section id="adminDashboard" class="hidden">
  <div class="card">
-  <h2>🛡️ Admin Control Room</h2><p>Platform Monitoring</p>
+  <h2>🛡️ Admin Control Room</h2>
+  <p>Platform Monitoring</p>
+
   <div class="grid">
    <div class="card"><h3>Students</h3><h2 id="studentCount">0</h2></div>
    <div class="card"><h3>Teachers</h3><h2 id="teacherCount">0</h2></div>
@@ -159,21 +199,41 @@ footer a{color:white}
  <div class="card">
   <h2>👨‍🏫 Teacher Account Management</h2>
   <p class="small">Enter the teacher's name and email. The teacher will create their own password using the invitation email address.</p>
-  <label>Teacher Name</label><input type="text" id="teacherName" placeholder="Enter Teacher Name">
-  <label>Teacher Email</label><input type="email" id="teacherEmail" placeholder="Enter Teacher Email">
+
+  <label>Teacher Name</label>
+  <input type="text" id="teacherName" placeholder="Enter Teacher Name">
+
+  <label>Teacher Email</label>
+  <input type="email" id="teacherEmail" placeholder="Enter Teacher Email">
+
   <button onclick="createTeacherAccount()">Send Teacher Invitation</button>
-  <p id="teacherMessage"></p><hr>
-  <h3>Registered / Invited Teachers</h3><div id="teacherList">Loading teachers...</div>
+  <p id="teacherMessage"></p>
+
+  <hr>
+  <h3>Registered / Invited Teachers</h3>
+  <div id="teacherList">Loading teachers...</div>
  </div>
 
- <div class="card"><h3>All Tests</h3><div id="adminTests"></div></div>
- <div class="card"><h3>Student Results Monitoring</h3><div id="adminResults"></div></div>
- <div class="card"><h3>Registered Users</h3><div id="adminUsers"></div></div>
+ <div class="card">
+  <h3>All Tests</h3>
+  <div id="adminTests"></div>
+ </div>
+
+ <div class="card">
+  <h3>Student Results Monitoring</h3>
+  <div id="adminResults"></div>
+ </div>
+
+ <div class="card">
+  <h3>Registered Users</h3>
+  <div id="adminUsers"></div>
+ </div>
 </section>
 </div>
 
 <footer>
- <h3>ExamRocket 🚀</h3><p>Online Test & Learning Platform</p>
+ <h3>ExamRocket 🚀</h3>
+ <p>Online Test & Learning Platform</p>
  <p>📞 <a href="tel:+919341905013">+91 9341905013</a></p>
  <p>✉️ <a href="mailto:yadavashu1317@gmail.com">yadavashu1317@gmail.com</a></p>
  <p>© 2026 ExamRocket. All Rights Reserved.</p>
@@ -182,7 +242,9 @@ footer a{color:white}
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script>// 1. FIREBASE CONFIGURATION
+
+<script>
+// 1. FIREBASE CONFIGURATION
 const firebaseConfig = {
  apiKey:"AIzaSyC2I5Qb8Mr3FHVD_yZ-ztPEHJuoaDQWcMQ",
  authDomain:"examrocket-88376.firebaseapp.com",
@@ -192,6 +254,7 @@ const firebaseConfig = {
  appId:"1:798285215184:web:11be1ff331b97c9d2c35d5",
  measurementId:"G-YFF56HW6YM"
 };
+
 firebase.initializeApp(firebaseConfig);
 const auth=firebase.auth();
 const db=firebase.firestore();
@@ -202,55 +265,61 @@ let questionList=[],activeTest=null,activeTestId=null,activeQuestions=[];
 // 2. COMMON FUNCTIONS
 function showMessage(text){
  const box=document.getElementById("message");
- box.textContent=text;box.classList.remove("hidden");window.scrollTo(0,0);
+ box.textContent=text;
+ box.classList.remove("hidden");
+ window.scrollTo(0,0);
 }
-function clearMessage(){document.getElementById("message").classList.add("hidden");}
+
+function clearMessage(){
+ document.getElementById("message").classList.add("hidden");
+}
+
 function hideAll(){
  ["home","auth","studentDashboard","teacherDashboard","adminDashboard","testArea"]
  .forEach(id=>document.getElementById(id).classList.add("hidden"));
 }
-function showHome(){hideAll();clearMessage();document.getElementById("home").classList.remove("hidden");}
+
+function showHome(){
+ hideAll();
+ clearMessage();
+ document.getElementById("home").classList.remove("hidden");
+}
+
 function showAuth(role){
- hideAll();clearMessage();authMode=role;
+ hideAll();
+ clearMessage();
+ authMode=role;
+
  document.getElementById("auth").classList.remove("hidden");
- document.getElementById("authTitle").textContent=role==="admin"?"Office / Admin Login":role+" Login";
+ document.getElementById("authTitle").textContent=
+  role==="admin"?"Office / Admin Login":role+" Login";
+
  document.getElementById("signupFields").classList.add("hidden");
  document.getElementById("signupControls").classList.add("hidden");
+
  document.getElementById("studentSignupLink").classList.toggle("hidden",role!=="student");
  document.getElementById("teacherSignupLink").classList.toggle("hidden",role!=="teacher");
 }
+
 function showSignup(){
  if(authMode!=="student" && authMode!=="teacher")return;
+
  document.getElementById("signupFields").classList.remove("hidden");
  document.getElementById("signupControls").classList.remove("hidden");
- document.getElementById("authTitle").textContent=authMode==="student"?"Student Registration":"Teacher Registration";
- document.getElementById("signupButton").textContent=authMode==="student"?"Create Student Account":"Complete Teacher Registration";
+
+ document.getElementById("authTitle").textContent=
+  authMode==="student"?"Student Registration":"Teacher Registration";
+
+ document.getElementById("signupButton").textContent=
+  authMode==="student"?"Create Student Account":"Complete Teacher Registration";
 }
-function cleanEmail(){return document.getElementById("email").value.trim().toLowerCase();}
+
+function cleanEmail(){
+ return document.getElementById("email").value.trim().toLowerCase();
+}
 
 // 3. STUDENT / INVITED TEACHER REGISTRATION
 async function registerAccount(){
- try{
-  const name=document.getElementById("signupName").value.trim();
-  const email=cleanEmail();
-  const password=document.getElementById("password").value;
-  if(!name||!email||password.length<6)return showMessage("Enter name, valid email and password of at least 6 characters.");
-
-  if(authMode==="teacher"){
-   const inviteRef=db.collection("teacherInvites").doc(email);
-   const invite=await inviteRef.get();
-   if(!invite.exists || invite.data().status!=="pending")
-    return showMessage("No pending invitation found for this email. Contact Admin.");
-   if((invite.data().name||"").trim().toLowerCase()!==name.toLowerCase())
-    return showMessage("Name does not match the Admin invitation. Contact Admin.");
-  }
-
-  const result=await auth.createUserWithEmailAndPassword(email,password);
-  const role=authMode;
-  await db.collection("users").doc(result.user.uid).set({
-   name,email,role,createdAt:firebase.firestore.FieldValue.serverTimestamp()
-  });
- async function registerAccount(){
  let newUser=null;
 
  try{
@@ -262,424 +331,852 @@ async function registerAccount(){
    return showMessage("Enter name, valid email and password of at least 6 characters.");
   }
 
-  // Create the account first so the invited email can be checked securely.
-  const result=await auth.createUserWithEmailAndPassword(email,password);
-  newUser=result.user;
-
   if(authMode==="teacher"){
-   const inviteRef=db.collection("teacherInvites").doc(email);
-   const invite=await inviteRef.get();
+   const invite=await db.collection("teacherInvites").doc(email).get();
 
    if(!invite.exists || invite.data().status!=="pending"){
-    await newUser.delete();
-    await auth.signOut();
     return showMessage("No pending invitation found for this email. Contact Admin.");
    }
 
    if((invite.data().name||"").trim().toLowerCase()!==name.toLowerCase()){
-    await newUser.delete();
-    await auth.signOut();
     return showMessage("Name does not match the Admin invitation. Contact Admin.");
    }
   }
 
+  const result=await auth.createUserWithEmailAndPassword(email,password);
+  newUser=result.user;
+
   const role=authMode;
 
   await db.collection("users").doc(newUser.uid).set({
-   name:name,
-   email:email,
-   role:role,
+   name,email,role,
    createdAt:firebase.firestore.FieldValue.serverTimestamp()
   });
+
+  if(role==="teacher"){
+   await db.collection("teacherInvites").doc(email).update({
+    status:"registered",
+    registeredAt:firebase.firestore.FieldValue.serverTimestamp()
+   });
+  }
 
   currentUser=newUser;
   currentRole=role;
 
   if(role==="student")await showStudentDashboard();
-  else await showTeacherDashboard();
+  else if(role==="teacher")await showTeacherDashboard();
 
  }catch(e){
   showMessage(e.message);
  }
 }
-  currentUser=result.user;currentRole=role;
-  if(role==="student")await showStudentDashboard();
-  else await showTeacherDashboard();
- }catch(e){showMessage(e.message);}
-}
 
 // 4. LOGIN
 async function login(){
  try{
-  const email=cleanEmail(),password=document.getElementById("password").value;
+  const email=cleanEmail();
+  const password=document.getElementById("password").value;
+
   if(!email||!password)return showMessage("Enter email and password.");
+
   const result=await auth.signInWithEmailAndPassword(email,password);
+
   const userDoc=await db.collection("users").doc(result.user.uid).get();
-  if(!userDoc.exists){await auth.signOut();return showMessage("Your account is not authorised. Contact Admin.");}
+
+  if(!userDoc.exists){
+   await auth.signOut();
+   return showMessage("Your account is not authorised. Contact Admin.");
+  }
+
   const user=userDoc.data();
-  if(user.role!==authMode){await auth.signOut();return showMessage("Invalid login portal for this account.");}
-  currentUser=result.user;currentRole=user.role;
+
+  if(user.role!==authMode){
+   await auth.signOut();
+   return showMessage("Invalid login portal for this account.");
+  }
+
+  currentUser=result.user;
+  currentRole=user.role;
+
   if(currentRole==="student")await showStudentDashboard();
   if(currentRole==="teacher")await showTeacherDashboard();
   if(currentRole==="admin")await showAdminDashboard();
- }catch(e){showMessage(e.message);}
+
+ }catch(e){
+  showMessage(e.message);
+ }
 }
 
 // 5. ADMIN INVITES A TEACHER
 async function createTeacherAccount(){
  const message=document.getElementById("teacherMessage");
+
  try{
   if(!auth.currentUser || currentRole!=="admin"){
-   message.textContent="Only a logged-in Admin can send teacher invitations.";return;
+   message.textContent="Only a logged-in Admin can send teacher invitations.";
+   return;
   }
+
   const name=document.getElementById("teacherName").value.trim();
   const email=document.getElementById("teacherEmail").value.trim().toLowerCase();
-  if(!name||!email){message.textContent="Enter teacher name and email.";return;}
-  const existing=await db.collection("teacherInvites").doc(email).get();
-  if(existing.exists && existing.data().status!=="cancelled"){
-   message.textContent="An invitation already exists for this email.";return;
+
+  if(!name||!email){
+   message.textContent="Enter teacher name and email.";
+   return;
   }
+
+  const existing=await db.collection("teacherInvites").doc(email).get();
+
+  if(existing.exists && existing.data().status!=="cancelled"){
+   message.textContent="An invitation already exists for this email.";
+   return;
+  }
+
   await db.collection("teacherInvites").doc(email).set({
    name,email,role:"teacher",status:"pending",
    createdAt:firebase.firestore.FieldValue.serverTimestamp()
   });
+
   message.textContent="Invitation saved. Ask the teacher to open Teacher Login, choose Complete teacher registration, and use this exact name and email.";
+
   document.getElementById("teacherName").value="";
   document.getElementById("teacherEmail").value="";
+
   await loadTeacherList();
- }catch(e){message.textContent=e.message;}
+
+ }catch(e){
+  message.textContent=e.message;
+ }
 }
 
 // 6. AUTH STATE AND LOGOUT
 auth.onAuthStateChanged(async user=>{
  currentUser=user;
- if(!user){currentRole=null;return;}
+
+ if(!user){
+  currentRole=null;
+  return;
+ }
+
  try{
   const doc=await db.collection("users").doc(user.uid).get();
   currentRole=doc.exists?doc.data().role:null;
- }catch(e){console.error(e);}
+ }catch(e){
+  console.error(e);
+ }
 });
+
 async function logout(){
- try{await auth.signOut();currentUser=null;currentRole=null;showHome();showMessage("You have logged out.");}
- catch(e){showMessage(e.message);}
+ try{
+  await auth.signOut();
+  currentUser=null;
+  currentRole=null;
+  showHome();
+  showMessage("You have logged out.");
+ }catch(e){
+  showMessage(e.message);
+ }
 }
 
 // 7. STUDENT DASHBOARD
 async function showStudentDashboard(){
- hideAll();document.getElementById("studentDashboard").classList.remove("hidden");
+ hideAll();
+ document.getElementById("studentDashboard").classList.remove("hidden");
+
  const userDoc=await db.collection("users").doc(currentUser.uid).get();
- document.getElementById("studentWelcome").textContent="Welcome, "+(userDoc.data().name||"Student");
- await loadAvailableTests();await loadMyResults();
+
+ document.getElementById("studentWelcome").textContent=
+  "Welcome, "+(userDoc.data().name||"Student");
+
+ await loadAvailableTests();
+ await loadMyResults();
 }
+
 async function loadAvailableTests(){
- const box=document.getElementById("availableTests");box.textContent="Loading...";
+ const box=document.getElementById("availableTests");
+ box.textContent="Loading...";
+
  try{
   const snap=await db.collection("tests").where("status","==","published").get();
+
   box.innerHTML="";
-  if(snap.empty){box.textContent="No tests available yet.";return;}
+
+  if(snap.empty){
+   box.textContent="No tests available yet.";
+   return;
+  }
+
   snap.forEach(doc=>{
-   const t=doc.data(),div=document.createElement("div");div.className="question";
-   const h=document.createElement("h3");h.textContent=t.title;
-   const p=document.createElement("p");p.textContent="Class "+t.class+" | "+t.subject+" | "+t.questions.length+" Questions";
-   const b=document.createElement("button");b.textContent="Start Test";b.onclick=()=>startTest(doc.id);
-   div.append(h,p,b);box.appendChild(div);
+   const t=doc.data();
+   const div=document.createElement("div");
+   div.className="question";
+
+   const h=document.createElement("h3");
+   h.textContent=t.title;
+
+   const p=document.createElement("p");
+   p.textContent="Class "+t.class+" | "+t.subject+" | "+t.questions.length+" Questions";
+
+   const b=document.createElement("button");
+   b.textContent="Start Test";
+   b.onclick=()=>startTest(doc.id);
+
+   div.append(h,p,b);
+   box.appendChild(div);
   });
- }catch(e){box.textContent=e.message;}
+
+ }catch(e){
+  box.textContent=e.message;
+ }
 }
 
 // 8. TEACHER DASHBOARD AND QUESTION BUILDER
 async function showTeacherDashboard(){
- hideAll();document.getElementById("teacherDashboard").classList.remove("hidden");
+ hideAll();
+ document.getElementById("teacherDashboard").classList.remove("hidden");
+
  const doc=await db.collection("users").doc(currentUser.uid).get();
- document.getElementById("teacherWelcome").textContent="Welcome, "+(doc.data().name||"Teacher");
+
+ document.getElementById("teacherWelcome").textContent=
+  "Welcome, "+(doc.data().name||"Teacher");
+
  await loadTeacherTests();
 }
+
 function updateQuestionHelp(){
  const type=document.getElementById("questionType").value;
+
  const messages={
   mcq:"MCQ: Put one option on each line. Correct answer must exactly match one option.",
   multiple:"Multiple: Put one option per line and every correct option on a separate answer line.",
   blank:"Fill in the Blank: Write the correct answer in the Correct Answer field.",
   matching:"Matching: In Options write one pair per line, such as India = Delhi."
  };
+
  document.getElementById("questionHelp").textContent=messages[type];
 }
+
 function addQuestion(){
  const type=document.getElementById("questionType").value;
  const question=document.getElementById("questionText").value.trim();
  const rawOptions=document.getElementById("questionOptions").value.trim();
  const rawAnswer=document.getElementById("questionAnswer").value.trim();
+
  if(questionList.length>=50)return showMessage("Maximum 50 questions allowed.");
  if(!question)return showMessage("Please write the question.");
+
  const q={type,question,options:[],answer:rawAnswer,pairs:[]};
 
  if(type==="mcq"||type==="multiple"){
   q.options=rawOptions.split("\n").map(x=>x.trim()).filter(Boolean);
+
   if(q.options.length<2)return showMessage("Enter at least two options.");
   if(!rawAnswer)return showMessage("Enter the correct answer.");
-  const answers=type==="multiple"?rawAnswer.split("\n").map(x=>x.trim()).filter(Boolean):[rawAnswer];
-  if(answers.some(a=>!q.options.includes(a)))return showMessage("Correct answer must match the options exactly.");
+
+  const answers=type==="multiple"
+   ?rawAnswer.split("\n").map(x=>x.trim()).filter(Boolean)
+   :[rawAnswer];
+
+  if(answers.some(a=>!q.options.includes(a))){
+   return showMessage("Correct answer must match the options exactly.");
+  }
  }
- if(type==="blank"&&!rawAnswer)return showMessage("Enter the correct answer.");
+
+ if(type==="blank"&&!rawAnswer){
+  return showMessage("Enter the correct answer.");
+ }
+
  if(type==="matching"){
   q.pairs=rawOptions.split("\n").map(line=>{
-   const parts=line.split("=");return parts.length>=2?{left:parts[0].trim(),right:parts.slice(1).join("=").trim()}:null;
+   const parts=line.split("=");
+   return parts.length>=2
+    ?{left:parts[0].trim(),right:parts.slice(1).join("=").trim()}
+    :null;
   }).filter(p=>p&&p.left&&p.right);
-  if(q.pairs.length<2)return showMessage("Enter at least two matching pairs using Left = Right.");
+
+  if(q.pairs.length<2){
+   return showMessage("Enter at least two matching pairs using Left = Right.");
+  }
  }
+
  questionList.push(q);
+
  document.getElementById("questionText").value="";
  document.getElementById("questionOptions").value="";
  document.getElementById("questionAnswer").value="";
- document.getElementById("questionCount").textContent="Questions added: "+questionList.length+" / 50";
- const item=document.createElement("div");item.className="question";
+
+ document.getElementById("questionCount").textContent=
+  "Questions added: "+questionList.length+" / 50";
+
+ const item=document.createElement("div");
+ item.className="question";
  item.textContent=questionList.length+". "+question+" ("+type+")";
+
  document.getElementById("questionPreview").appendChild(item);
+
  showMessage("Question added successfully.");
 }
- // 9. PUBLISH AND LOAD TEACHER TESTS
+
+// 9. PUBLISH AND LOAD TEACHER TESTS
 async function publishTest(){
  try{
-  if(currentRole!=="teacher")return showMessage("Only teachers can publish tests.");
+  if(currentRole!=="teacher"){
+   return showMessage("Only teachers can publish tests.");
+  }
+
   const title=document.getElementById("testName").value.trim();
   const cls=document.getElementById("testClass").value;
   const subject=document.getElementById("testSubject").value.trim();
   const time=Number(document.getElementById("testTime").value);
-  if(!title||!cls||!subject||!Number.isFinite(time)||time<1)return showMessage("Enter test name, class, subject and valid time.");
-  if(questionList.length===0)return showMessage("Add at least one question.");
+
+  if(!title||!cls||!subject||!Number.isFinite(time)||time<1){
+   return showMessage("Enter test name, class, subject and valid time.");
+  }
+
+  if(questionList.length===0){
+   return showMessage("Add at least one question.");
+  }
+
   await db.collection("tests").add({
    title,class:cls,subject,timeLimit:time,questions:questionList,
    teacherId:currentUser.uid,status:"published",
    createdAt:firebase.firestore.FieldValue.serverTimestamp()
   });
+
   questionList=[];
+
   document.getElementById("questionPreview").innerHTML="";
   document.getElementById("questionCount").textContent="Questions added: 0 / 50";
   document.getElementById("testName").value="";
   document.getElementById("testSubject").value="";
-  showMessage("Test published successfully!");await loadTeacherTests();
- }catch(e){showMessage(e.message);}
+
+  showMessage("Test published successfully!");
+  await loadTeacherTests();
+
+ }catch(e){
+  showMessage(e.message);
+ }
 }
+
 async function loadTeacherTests(){
- const box=document.getElementById("teacherTests");box.textContent="Loading...";
+ const box=document.getElementById("teacherTests");
+ box.textContent="Loading...";
+
  try{
-  const snap=await db.collection("tests").where("teacherId","==",currentUser.uid).get();
+  const snap=await db.collection("tests")
+   .where("teacherId","==",currentUser.uid).get();
+
   box.innerHTML="";
-  if(snap.empty){box.textContent="You have not published any tests.";return;}
+
+  if(snap.empty){
+   box.textContent="You have not published any tests.";
+   return;
+  }
+
   snap.forEach(doc=>{
-   const t=doc.data(),div=document.createElement("div");div.className="question";
-   div.textContent=t.title+" | Class "+t.class+" | "+t.subject+" | "+t.questions.length+" Questions";
+   const t=doc.data();
+   const div=document.createElement("div");
+   div.className="question";
+
+   div.textContent=t.title+" | Class "+t.class+" | "+
+    t.subject+" | "+t.questions.length+" Questions";
+
    box.appendChild(div);
   });
- }catch(e){box.textContent=e.message;}
+
+ }catch(e){
+  box.textContent=e.message;
+ }
 }
 
 // 10. STUDENT TEST ATTEMPT
 async function startTest(id){
  try{
   const doc=await db.collection("tests").doc(id).get();
+
   if(!doc.exists)return showMessage("Test not found.");
-  activeTest=doc.data();activeTestId=id;activeQuestions=activeTest.questions||[];
-  if(activeTest.status!=="published")return showMessage("This test is not available.");
-  hideAll();document.getElementById("testArea").classList.remove("hidden");
-  document.getElementById("testHeading").textContent=activeTest.title+" — Class "+activeTest.class;
-  const box=document.getElementById("testQuestions");box.innerHTML="";
+
+  activeTest=doc.data();
+  activeTestId=id;
+  activeQuestions=activeTest.questions||[];
+
+  if(activeTest.status!=="published"){
+   return showMessage("This test is not available.");
+  }
+
+  hideAll();
+  document.getElementById("testArea").classList.remove("hidden");
+
+  document.getElementById("testHeading").textContent=
+   activeTest.title+" — Class "+activeTest.class;
+
+  const box=document.getElementById("testQuestions");
+  box.innerHTML="";
+
   activeQuestions.forEach((q,index)=>{
-   const div=document.createElement("div");div.className="question";
-   const title=document.createElement("h3");title.textContent=(index+1)+". "+q.question;div.appendChild(title);
+   const div=document.createElement("div");
+   div.className="question";
+
+   const title=document.createElement("h3");
+   title.textContent=(index+1)+". "+q.question;
+   div.appendChild(title);
+
    if(q.type==="mcq"||q.type==="multiple"){
     (q.options||[]).forEach(option=>{
-     const label=document.createElement("label");label.className="option";
-     const input=document.createElement("input");input.type=q.type==="multiple"?"checkbox":"radio";
-     input.name="q"+index;input.value=option;input.style.width="auto";
-     label.append(input,document.createTextNode(" "+option));div.appendChild(label);
+     const label=document.createElement("label");
+     label.className="option";
+
+     const input=document.createElement("input");
+     input.type=q.type==="multiple"?"checkbox":"radio";
+     input.name="q"+index;
+     input.value=option;
+     input.style.width="auto";
+
+     label.append(input,document.createTextNode(" "+option));
+     div.appendChild(label);
     });
    }
+
    if(q.type==="blank"){
-    const input=document.createElement("input");input.placeholder="Write your answer";input.id="answer"+index;div.appendChild(input);
+    const input=document.createElement("input");
+    input.placeholder="Write your answer";
+    input.id="answer"+index;
+    div.appendChild(input);
    }
+
    if(q.type==="matching"){
     const rights=(q.pairs||[]).map(p=>p.right);
+
     (q.pairs||[]).forEach((pair,j)=>{
-     const label=document.createElement("label");label.className="option";label.appendChild(document.createTextNode(pair.left+" → "));
-     const select=document.createElement("select");select.id="match"+index+"_"+j;
-     const empty=document.createElement("option");empty.value="";empty.textContent="Select match";select.appendChild(empty);
+     const label=document.createElement("label");
+     label.className="option";
+     label.appendChild(document.createTextNode(pair.left+" → "));
+
+     const select=document.createElement("select");
+     select.id="match"+index+"_"+j;
+
+     const empty=document.createElement("option");
+     empty.value="";
+     empty.textContent="Select match";
+     select.appendChild(empty);
+
      [...rights].sort(()=>Math.random()-.5).forEach(right=>{
-      const opt=document.createElement("option");opt.value=right;opt.textContent=right;select.appendChild(opt);
+      const opt=document.createElement("option");
+      opt.value=right;
+      opt.textContent=right;
+      select.appendChild(opt);
      });
-     label.appendChild(select);div.appendChild(label);
+
+     label.appendChild(select);
+     div.appendChild(label);
     });
    }
+
    box.appendChild(div);
   });
- }catch(e){showMessage(e.message);}
+
+ }catch(e){
+  showMessage(e.message);
+ }
 }
+
 function getStudentAnswer(q,index){
  if(q.type==="mcq"){
-  const selected=document.querySelector('input[name="q'+index+'"]:checked');return selected?selected.value:"";
+  const selected=document.querySelector('input[name="q'+index+'"]:checked');
+  return selected?selected.value:"";
  }
- if(q.type==="multiple")return [...document.querySelectorAll('input[name="q'+index+'"]:checked')].map(x=>x.value).sort();
- if(q.type==="blank")return document.getElementById("answer"+index).value.trim();
- if(q.type==="matching")return q.pairs.map((p,j)=>({left:p.left,right:document.getElementById("match"+index+"_"+j).value}));
+
+ if(q.type==="multiple"){
+  return [...document.querySelectorAll('input[name="q'+index+'"]:checked')]
+   .map(x=>x.value).sort();
+ }
+
+ if(q.type==="blank"){
+  return document.getElementById("answer"+index).value.trim();
+ }
+
+ if(q.type==="matching"){
+  return q.pairs.map((p,j)=>({
+   left:p.left,
+   right:document.getElementById("match"+index+"_"+j).value
+  }));
+ }
+
  return null;
 }
+
 function isCorrect(q,answer){
  if(q.type==="mcq")return answer===q.answer;
+
  if(q.type==="multiple"){
   const correct=q.answer.split("\n").map(x=>x.trim()).filter(Boolean).sort();
   return JSON.stringify(answer)===JSON.stringify(correct);
  }
- if(q.type==="blank")return String(answer||"").trim().toLowerCase()===q.answer.trim().toLowerCase();
- if(q.type==="matching")return answer.every(a=>{const correct=q.pairs.find(p=>p.left===a.left);return correct&&correct.right===a.right;})&&answer.length===q.pairs.length;
+
+ if(q.type==="blank"){
+  return String(answer||"").trim().toLowerCase()===q.answer.trim().toLowerCase();
+ }
+
+ if(q.type==="matching"){
+  return answer.every(a=>{
+   const correct=q.pairs.find(p=>p.left===a.left);
+   return correct&&correct.right===a.right;
+  })&&answer.length===q.pairs.length;
+ }
+
  return false;
 }
-async function submitTest(){
- if(!activeQuestions.length)return showMessage("There are no questions in this test.");
- if(!confirm("Are you sure you want to submit this test?"))return;
- try{
-  let score=0;const details=[];
-  activeQuestions.forEach((q,index)=>{
-   const answer=getStudentAnswer(q,index),correct=isCorrect(q,answer);
-   if(correct)score++;
-   details.push({question:q.question,type:q.type,answer,correct});
-  });
-  const total=activeQuestions.length,percentage=(score/total)*100;
-  await db.collection("results").add({
-   studentId:currentUser.uid,studentEmail:currentUser.email,
-   testId:activeTestId,testTitle:activeTest.title,class:activeTest.class,
-   subject:activeTest.subject,score,total,percentage,details,
-   submittedAt:firebase.firestore.FieldValue.serverTimestamp()
-  });
-  hideAll();document.getElementById("studentDashboard").classList.remove("hidden");
-  document.getElementById("myResults").innerHTML="<h2>Test Submitted Successfully!</h2><h3>Score: "+score+" / "+total+"</h3><h3>Percentage: "+percentage.toFixed(2)+"%</h3>";
-  await loadMyResults();
- }catch(e){showMessage(e.message);}
+
+function getCorrectAnswerForReview(q){
+ if(q.type==="multiple"){
+  return q.answer.split("\n").map(x=>x.trim()).filter(Boolean);
+ }
+
+ if(q.type==="matching"){
+  return (q.pairs||[]).map(p=>({left:p.left,right:p.right}));
+ }
+
+ return q.answer;
 }
-async function backToStudent(){await showStudentDashboard();}
+
+async function submitTest(){
+ if(!activeQuestions.length){
+  return showMessage("There are no questions in this test.");
+ }
+
+ if(!confirm("Are you sure you want to submit this test?"))return;
+
+ try{
+  let score=0;
+  const details=[];
+
+  activeQuestions.forEach((q,index)=>{
+   const answer=getStudentAnswer(q,index);
+   const correct=isCorrect(q,answer);
+
+   if(correct)score++;
+
+   details.push({
+    question:q.question,
+    type:q.type,
+    answer,
+    correctAnswer:getCorrectAnswerForReview(q),
+    correct
+   });
+  });
+
+  const total=activeQuestions.length;
+  const percentage=(score/total)*100;
+
+  const resultData={
+   studentId:currentUser.uid,
+   studentEmail:currentUser.email,
+   testId:activeTestId,
+   testTitle:activeTest.title,
+   class:activeTest.class,
+   subject:activeTest.subject,
+   score,total,percentage,details,
+   submittedAt:firebase.firestore.FieldValue.serverTimestamp()
+  };
+
+  const resultRef=await db.collection("results").add(resultData);
+
+  hideAll();
+  document.getElementById("studentDashboard").classList.remove("hidden");
+
+  await loadMyResults();
+
+  document.getElementById("myResults").insertAdjacentHTML(
+   "afterbegin",
+   "<h3>Latest Test Submitted Successfully!</h3><p><strong>Score:</strong> "+
+   score+" / "+total+" &nbsp; <strong>Percentage:</strong> "+
+   percentage.toFixed(2)+"%</p>"
+  );
+
+  showResultReview({...resultData,id:resultRef.id});
+
+ }catch(e){
+  showMessage(e.message);
+ }
+}
+
+async function backToStudent(){
+ await showStudentDashboard();
+}
 
 // 11. RESULTS
+function answerForDisplay(value){
+ if(value===null || value===undefined || value===""){
+  return "Not answered";
+ }
+
+ if(Array.isArray(value)){
+  return value.map(item=>{
+   if(item && typeof item==="object"){
+    return (item.left||"")+" → "+(item.right||"Not selected");
+   }
+   return String(item);
+  }).join(", ");
+ }
+
+ if(typeof value==="object"){
+  return JSON.stringify(value);
+ }
+
+ return String(value);
+}
+
+function showResultReview(result){
+ const box=document.getElementById("resultReview");
+ box.innerHTML="";
+
+ const heading=document.createElement("h3");
+ heading.textContent="Answer Review: "+(result.testTitle||"Test");
+ box.appendChild(heading);
+
+ const summary=document.createElement("p");
+ summary.textContent="Score: "+result.score+"/"+result.total+
+  " | Percentage: "+(Number(result.percentage)||0).toFixed(2)+"%";
+ box.appendChild(summary);
+
+ const details=result.details||[];
+
+ if(!details.length){
+  const note=document.createElement("p");
+  note.textContent="Detailed answers are not available for this older result.";
+  box.appendChild(note);
+  return;
+ }
+
+ details.forEach((item,index)=>{
+  const card=document.createElement("div");
+  card.className="question";
+
+  const question=document.createElement("h4");
+  question.textContent=(index+1)+". "+(item.question||"Question");
+  card.appendChild(question);
+
+  const yourAnswer=document.createElement("p");
+  yourAnswer.textContent="Your answer: "+answerForDisplay(item.answer);
+  card.appendChild(yourAnswer);
+
+  const correctAnswer=document.createElement("p");
+  correctAnswer.textContent="Correct answer: "+
+   (item.correctAnswer!==undefined
+    ? answerForDisplay(item.correctAnswer)
+    : "Not saved for this older result");
+  card.appendChild(correctAnswer);
+
+  const status=document.createElement("strong");
+  status.textContent=item.correct?"Correct":"Incorrect";
+  status.style.color=item.correct?"green":"#c62828";
+  card.appendChild(status);
+
+  box.appendChild(card);
+ });
+}
+
 async function loadMyResults(){
  const box=document.getElementById("myResults");
+ box.textContent="Loading...";
+
  try{
-  const snap=await db.collection("results").where("studentId","==",currentUser.uid).get();
+  const snap=await db.collection("results")
+   .where("studentId","==",currentUser.uid).get();
+
   box.innerHTML="";
-  if(snap.empty){box.textContent="No results yet.";return;}
+
+  if(snap.empty){
+   box.textContent="No results yet.";
+   document.getElementById("resultReview").innerHTML="";
+   return;
+  }
+
+  const resultDocs=[];
+
   snap.forEach(doc=>{
-   const r=doc.data(),div=document.createElement("div");div.className="question";
-   div.textContent=r.testTitle+" | Score: "+r.score+"/"+r.total+" | "+(Number(r.percentage)||0).toFixed(2)+"%";
+   resultDocs.push({id:doc.id,...doc.data()});
+  });
+
+  resultDocs.sort((a,b)=>{
+   const at=a.submittedAt&&a.submittedAt.toMillis?a.submittedAt.toMillis():0;
+   const bt=b.submittedAt&&b.submittedAt.toMillis?b.submittedAt.toMillis():0;
+   return bt-at;
+  });
+
+  resultDocs.forEach(result=>{
+   const div=document.createElement("div");
+   div.className="question";
+
+   const title=document.createElement("h4");
+   title.textContent=result.testTitle||"Test";
+   div.appendChild(title);
+
+   const score=document.createElement("p");
+   score.textContent="Score: "+result.score+"/"+result.total+
+    " | "+(Number(result.percentage)||0).toFixed(2)+"%";
+   div.appendChild(score);
+
+   const date=document.createElement("p");
+
+   const submitted=result.submittedAt&&result.submittedAt.toDate
+    ?result.submittedAt.toDate().toLocaleString()
+    :"Date not available";
+
+   date.className="small";
+   date.textContent="Submitted: "+submitted;
+   div.appendChild(date);
+
+   const review=document.createElement("button");
+   review.type="button";
+   review.textContent="Review Answers";
+   review.onclick=()=>showResultReview(result);
+   div.appendChild(review);
+
    box.appendChild(div);
   });
- }catch(e){box.textContent=e.message;}
+
+ }catch(e){
+  box.textContent=e.message;
+ }
 }
 
 // 12. ADMIN DASHBOARD AND TEACHER LIST
 async function showAdminDashboard(){
  if(!auth.currentUser||currentRole!=="admin"){
-  await auth.signOut();currentUser=null;currentRole=null;
-  showHome();showMessage("Admin access only.");return;
+  await auth.signOut();
+  currentUser=null;
+  currentRole=null;
+  showHome();
+  showMessage("Admin access only.");
+  return;
  }
- hideAll();document.getElementById("adminDashboard").classList.remove("hidden");
+
+ hideAll();
+ document.getElementById("adminDashboard").classList.remove("hidden");
+
  try{
   const [users,tests,results]=await Promise.all([
-   db.collection("users").get(),db.collection("tests").get(),db.collection("results").get()
+   db.collection("users").get(),
+   db.collection("tests").get(),
+   db.collection("results").get()
   ]);
+
   let students=0,teachers=0;
-  const userBox=document.getElementById("adminUsers");userBox.innerHTML="";
+
+  const userBox=document.getElementById("adminUsers");
+  userBox.innerHTML="";
+
   users.forEach(doc=>{
-   const u=doc.data();if(u.role==="student")students++;if(u.role==="teacher")teachers++;
-   const div=document.createElement("div");div.className="question";
-   div.textContent=(u.name||"User")+" | "+u.email+" | "+u.role;userBox.appendChild(div);
+   const u=doc.data();
+
+   if(u.role==="student")students++;
+   if(u.role==="teacher")teachers++;
+
+   const div=document.createElement("div");
+   div.className="question";
+   div.textContent=(u.name||"User")+" | "+u.email+" | "+u.role;
+
+   userBox.appendChild(div);
   });
+
   document.getElementById("studentCount").textContent=students;
   document.getElementById("teacherCount").textContent=teachers;
   document.getElementById("testCount").textContent=tests.size;
   document.getElementById("resultCount").textContent=results.size;
-  const testBox=document.getElementById("adminTests");testBox.innerHTML="";
+
+  const testBox=document.getElementById("adminTests");
+  testBox.innerHTML="";
+
   tests.forEach(doc=>{
-   const t=doc.data(),div=document.createElement("div");div.className="question";
-   div.textContent=t.title+" | Class "+t.class+" | "+t.subject+" | "+(t.questions||[]).length+" Questions | "+t.status;
+   const t=doc.data();
+   const div=document.createElement("div");
+   div.className="question";
+
+   div.textContent=t.title+" | Class "+t.class+" | "+
+    t.subject+" | "+(t.questions||[]).length+" Questions | "+t.status;
+
    testBox.appendChild(div);
   });
-  const resultBox=document.getElementById("adminResults");resultBox.innerHTML="";
+
+  const resultBox=document.getElementById("adminResults");
+  resultBox.innerHTML="";
+
   results.forEach(doc=>{
-   const r=doc.data(),div=document.createElement("div");div.className="question";
-   div.textContent=r.studentEmail+" | "+r.testTitle+" | "+r.score+"/"+r.total+" | "+(Number(r.percentage)||0).toFixed(2)+"%";
+   const r=doc.data();
+   const div=document.createElement("div");
+   div.className="question";
+
+   div.textContent=r.studentEmail+" | "+r.testTitle+" | "+
+    r.score+"/"+r.total+" | "+(Number(r.percentage)||0).toFixed(2)+"%";
+
    resultBox.appendChild(div);
   });
+
   await loadTeacherList();
- }catch(e){showMessage("Admin dashboard error: "+e.message);}
+
+ }catch(e){
+  showMessage("Admin dashboard error: "+e.message);
+ }
 }
+
 async function loadTeacherList(){
  const box=document.getElementById("teacherList");
- if(!auth.currentUser||currentRole!=="admin"){box.textContent="Admin login required.";return;}
+
+ if(!auth.currentUser||currentRole!=="admin"){
+  box.textContent="Admin login required.";
+  return;
+ }
+
  box.textContent="Loading teachers...";
+
  try{
   const [users,invites]=await Promise.all([
    db.collection("users").where("role","==","teacher").get(),
    db.collection("teacherInvites").get()
   ]);
+
   box.innerHTML="";
-  if(users.empty&&invites.empty){box.textContent="No teachers or invitations yet.";return;}
+
+  if(users.empty&&invites.empty){
+   box.textContent="No teachers or invitations yet.";
+   return;
+  }
+
   const seen=new Set();
+
   users.forEach(doc=>{
-   const u=doc.data();seen.add((u.email||"").toLowerCase());
-   const div=document.createElement("div");div.className="question";
-   div.textContent=(u.name||"Teacher")+" | "+u.email+" | Registered";box.appendChild(div);
-  });
-  invites.forEach(doc=>{
-   const inv=doc.data();if(seen.has((inv.email||doc.id).toLowerCase()))return;
-   const div=document.createElement("div");div.className="question";
-   div.textContent=(inv.name||"Teacher")+" | "+(inv.email||doc.id)+" | "+(inv.status||"Invited");
+   const u=doc.data();
+   seen.add((u.email||"").toLowerCase());
+
+   const div=document.createElement("div");
+   div.className="question";
+   div.textContent=(u.name||"Teacher")+" | "+u.email+" | Registered";
+
    box.appendChild(div);
   });
- }catch(e){box.textContent="Could not load teacher list: "+e.message;}
+
+  invites.forEach(doc=>{
+   const inv=doc.data();
+
+   if(seen.has((inv.email||doc.id).toLowerCase()))return;
+
+   const div=document.createElement("div");
+   div.className="question";
+
+   div.textContent=(inv.name||"Teacher")+" | "+
+    (inv.email||doc.id)+" | "+(inv.status||"Invited");
+
+   box.appendChild(div);
+  });
+
+ }catch(e){
+  box.textContent="Could not load teacher list: "+e.message;
+ }
 }
 
 showHome();
 </script>
-<!-- EXAMROCKET UNDER CONSTRUCTION NOTICE -->
-<style>
-#constructionNotice {
-  background: linear-gradient(135deg, #142d59, #1769aa);
-  color: white;
-  text-align: center;
-  padding: 18px 12px;
-  margin: 10px auto;
-  border-radius: 12px;
-  max-width: 1100px;
-  font-family: Arial, sans-serif;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-}
-#constructionNotice h2 {
-  margin: 0 0 8px;
-  font-size: 25px;
-}
-#constructionNotice p {
-  margin: 5px 0;
-  font-size: 15px;
-  line-height: 1.6;
-}
-#constructionNotice .status {
-  display: inline-block;
-  background: #ffc107;
-  color: #222;
-  padding: 5px 13px;
-  border-radius: 20px;
-  font-weight: bold;
-  margin-bottom: 8px;
-}
-</style>
 
-<div id="constructionNotice">
-  <div class="status">🚧 UNDER CONSTRUCTION</div>
-  <h2>EXAMROCKET</h2>
-  <p>हमारी वेबसाइट पर अभी काम चल रहा है।</p>
-  <p>जल्द ही विद्यार्थियों और शिक्षकों के लिए नई सुविधाएँ उपलब्ध होंगी।</p>
-  <p>आपके सहयोग के लिए धन्यवाद!</p>
-</div>
-<!-- END NOTICE -->
-
- 
 </body>
 </html>
- 
